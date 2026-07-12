@@ -1,0 +1,33 @@
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/geolog;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    defer-datasource-initialization: true
+  flyway:
+    enabled: false
+  sql:
+    init:
+      mode: never
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+
+app:
+  jwt-secret: ${JWT_SECRET:geolog-dev-jwt-secret-key-change-me-2026}
+  jwt-expiration-ms: 86400000
+  demo-mode: true
+  python-service-url: ${PYTHON_SERVICE_URL:http://localhost:8001}
+  python-service-key: ${INTERNAL_SERVICE_KEY:dev-internal-service-key}
+  upload-dir: ${UPLOAD_DIR:./uploads}

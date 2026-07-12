@@ -1,0 +1,15 @@
+node_modules/
+.next/
+.superpowers/
+.claude/
+*.png
+e2e-*.png
+site/.next/
+site/node_modules/
+*.tmp
+~$*.doc
+backend-java/data/
+backend-java/target/
+*.mv.db
+*.trace.db
+__pycache__/

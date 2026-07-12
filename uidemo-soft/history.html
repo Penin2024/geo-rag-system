@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>History - GeoLog Q&A</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',-apple-system,'Microsoft YaHei',sans-serif;background:#FAFAFA;color:#09090B;height:100vh;display:flex;flex-direction:column}
+.nav{height:52px;background:#FFF;border-bottom:1px solid #E4E4E7;display:flex;align-items:center;padding:0 24px;gap:32px;flex-shrink:0}
+.nav-brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;text-decoration:none;color:#09090B}
+.nav-brand-icon{width:28px;height:28px;background:#18181B;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#FFF;font-size:14px;font-weight:700}
+.nav-links{display:flex;gap:4px;list-style:none}
+.nav-links a{text-decoration:none;color:#52525B;font-size:13px;font-weight:500;padding:6px 14px;border-radius:6px}
+.nav-links a:hover,.nav-links a.active{color:#09090B;background:#F4F4F5}
+.content{flex:1;overflow-y:auto;padding:32px 10%;max-width:1200px;margin:0 auto;width:100%}
+.page-title{font-size:20px;font-weight:600;margin-bottom:20px;letter-spacing:-0.01em}
+.filters{display:flex;gap:10px;margin-bottom:20px;align-items:center}
+.filters input,.filters select{padding:8px 12px;border:1px solid #E4E4E7;border-radius:6px;font-size:13px;font-family:inherit;outline:none;transition:border-color 200ms}
+.filters input:focus,.filters select:focus{border-color:#3F3F46}
+table{width:100%;border-collapse:collapse;font-size:13px;background:#FFF;border:1px solid #E4E4E7;border-radius:8px;overflow:hidden}
+th{text-align:left;padding:12px;font-size:11px;font-weight:600;color:#A1A1AA;text-transform:uppercase;letter-spacing:0.05em;background:#FAFAFA;border-bottom:1px solid #E4E4E7}
+td{padding:12px;border-bottom:1px solid #F4F4F5;color:#52525B;cursor:pointer;transition:background 200ms}
+tr:hover td{background:#FAFAFA}
+td.q{color:#09090B;font-weight:500;max-width:320px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+td.a{max-width:400px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pagination{display:flex;gap:8px;justify-content:center;margin-top:24px}
+.pagination button{padding:6px 12px;border:1px solid #E4E4E7;border-radius:6px;background:#FFF;cursor:pointer;font-size:13px;font-family:inherit;color:#52525B}
+.pagination button:hover{border-color:#18181B;color:#09090B}
+.pagination button.active{background:#18181B;color:#FFF;border-color:#18181B}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a href="/chat" class="nav-brand"><div class="nav-brand-icon">L</div>GeoLog Q&A</a>
+  <ul class="nav-links"><li><a href="/chat">Q&A</a></li><li><a href="/search">Search</a></li><li><a href="/history" class="active">History</a></li></ul>
+</nav>
+<div class="content">
+  <h1 class="page-title">Q&A History</h1>
+  <div class="filters">
+    <input placeholder="Search users...">
+    <input type="date" style="width:140px">
+    <span style="color:#A1A1AA;font-size:13px">to</span>
+    <input type="date" style="width:140px">
+    <select><option>All Intents</option><option>Fault Diagnosis</option><option>Spec Retrieval</option><option>Term Lookup</option><option>Field Rules</option></select>
+  </div>
+  <table>
+    <thead><tr><th>Question</th><th>Answer Summary</th><th>User</th><th>Intent</th><th>Time</th></tr></thead>
+    <tbody>
+      <tr onclick="location.href='/history/1'"><td class="q">Drilling time sudden decrease, how to determine oil/gas zone vs bit issue?</td><td class="a">According to the logging specification, drilling time decrease combined with gas reading increase highly indicates encountering a hydrocarbon zone...</td><td>zhangw</td><td>Fault Diagnosis</td><td>2026-05-04 14:32</td></tr>
+      <tr onclick="location.href='/history/2'"><td class="q">How to fill the ATSJ09 daily report form?</td><td class="a">ATSJ09 is the drilling time and gas logging data form. Drilling time field type: DECIMAL(5,2), unit: min/m...</td><td>liuy</td><td>Field Rules</td><td>2026-05-03 10:15</td></tr>
+      <tr onclick="location.href='/history/3'"><td class="q">What is gas logging?</td><td class="a">Gas logging is a method of detecting and analyzing hydrocarbon gas content in drilling fluid to evaluate oil and gas shows...</td><td>wangh</td><td>Term Lookup</td><td>2026-05-03 09:00</td></tr>
+      <tr onclick="location.href='/history/4'"><td class="q">BOP pressure test standard procedure?</td><td class="a">BOP pressure testing should follow these steps: 1. Low pressure test at 200-300 psi for 5 minutes...</td><td>chenm</td><td>Spec Retrieval</td><td>2026-05-02 16:45</td></tr>
+      <tr onclick="location.href='/history/5'"><td class="q">Normal range of mud density in sandstone formations?</td><td class="a">In sandstone formations, mud density typically ranges from 1.05-1.25 g/cm³ depending on formation pressure gradient...</td><td>zhangw</td><td>Field Rules</td><td>2026-05-02 14:30</td></tr>
+    </tbody>
+  </table>
+  <div class="pagination"><button>&larr;</button><button class="active">1</button><button>2</button><button>3</button><button>&rarr;</button></div>
+</div>
+</body>
+</html>

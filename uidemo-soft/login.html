@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Login - GeoLog Q&A</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',-apple-system,'Microsoft YaHei',sans-serif;background:#FAFAFA;color:#09090B;height:100vh;display:flex;align-items:center;justify-content:center;-webkit-font-smoothing:antialiased}
+.login-page{display:flex;width:880px;min-height:520px;background:#FFFFFF;border:1px solid #E4E4E7;border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,0.04)}
+.login-left{width:420px;background:#18181B;color:#FAFAFA;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px;text-align:center}
+.login-left-icon{width:48px;height:48px;background:#3F3F46;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;margin-bottom:20px}
+.login-left h1{font-size:20px;font-weight:600;letter-spacing:-0.02em;margin-bottom:8px}
+.login-left p{font-size:13px;color:#A1A1AA;line-height:1.6;max-width:260px}
+.login-right{flex:1;padding:48px 40px;display:flex;flex-direction:column;justify-content:center}
+.login-right h2{font-size:18px;font-weight:600;margin-bottom:24px;letter-spacing:-0.01em}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:12px;font-weight:500;color:#52525B;margin-bottom:6px}
+.form-input{width:100%;padding:10px 12px;border:1px solid #E4E4E7;border-radius:6px;font-size:14px;font-family:inherit;color:#09090B;background:#FAFAFA;transition:border-color 200ms;outline:none}
+.form-input:focus{border-color:#3F3F46;background:#FFFFFF}
+.form-input::placeholder{color:#A1A1AA}
+.form-options{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;font-size:12px;color:#52525B}
+.form-options label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.btn-login{width:100%;padding:11px;background:#18181B;color:#FAFAFA;border:none;border-radius:6px;font-size:14px;font-weight:500;font-family:inherit;cursor:pointer;transition:background 200ms}
+.btn-login:hover{background:#27272A}
+.btn-login:disabled{background:#E4E4E7;color:#A1A1AA;cursor:not-allowed}
+.divider{display:flex;align-items:center;gap:12px;margin:24px 0;font-size:11px;color:#A1A1AA;text-transform:uppercase;letter-spacing:0.05em}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:#E4E4E7}
+.demo-section{display:flex;flex-direction:column;gap:8px}
+.btn-demo{width:100%;padding:11px;border:1px solid #E4E4E7;border-radius:6px;font-size:13px;font-weight:500;font-family:inherit;cursor:pointer;background:#FFFFFF;color:#52525B;transition:all 200ms;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-demo:hover{border-color:#18181B;color:#09090B;background:#FAFAFA}
+.btn-demo-admin{border-color:#27272A;color:#18181B}
+.btn-demo-label{font-size:11px;color:#A1A1AA;font-weight:400}
+.register-link{text-align:center;margin-top:20px;font-size:12px;color:#A1A1AA}
+.register-link a{color:#3F3F46;text-decoration:none;font-weight:500}
+.register-link a:hover{color:#09090B}
+.error{background:#FEF2F2;border:1px solid #FECACA;color:#991B1B;padding:8px 12px;border-radius:6px;font-size:12px;margin-bottom:16px}
+</style>
+</head>
+<body>
+<div class="login-page">
+  <div class="login-left">
+    <div class="login-left-icon">L</div>
+    <h1>GeoLog Q&A</h1>
+    <p>Professional geological logging intelligent question-answering system. Ask any logging question, get specification-backed answers.</p>
+  </div>
+  <div class="login-right">
+    <h2>Sign In</h2>
+    <form>
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input id="username" class="form-input" type="text" placeholder="Enter username" autocomplete="username">
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input id="password" class="form-input" type="password" placeholder="Enter password" autocomplete="current-password">
+      </div>
+      <div class="form-options">
+        <label><input type="checkbox"> Remember me</label>
+        <a href="#" style="color:#3F3F46;text-decoration:none;font-weight:500">Forgot password?</a>
+      </div>
+      <button type="submit" class="btn-login">Sign In</button>
+    </form>
+    <div class="divider">Quick Demo Access</div>
+    <div class="demo-section">
+      <button class="btn-demo btn-demo-admin" onclick="location.href='/chat'">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        Administrator Demo
+        <span class="btn-demo-label">Full access</span>
+      </button>
+      <button class="btn-demo" onclick="location.href='/chat'">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Engineer Demo
+        <span class="btn-demo-label">Q&A access only</span>
+      </button>
+    </div>
+    <div class="register-link">No account? <a href="/register">Create one</a></div>
+  </div>
+</div>
+</body>
+</html>

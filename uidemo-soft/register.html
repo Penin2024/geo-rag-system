@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Register - GeoLog Q&A</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',-apple-system,'Microsoft YaHei',sans-serif;background:#FAFAFA;color:#09090B;height:100vh;display:flex;align-items:center;justify-content:center}
+.card{width:420px;background:#FFF;border:1px solid #E4E4E7;border-radius:12px;padding:40px;box-shadow:0 1px 3px rgba(0,0,0,0.04)}
+.card h2{font-size:18px;font-weight:600;margin-bottom:6px}
+.card .sub{font-size:13px;color:#A1A1AA;margin-bottom:24px}
+.fg{margin-bottom:14px}
+.fg label{display:block;font-size:12px;font-weight:500;color:#52525B;margin-bottom:5px}
+.inp{width:100%;padding:9px 12px;border:1px solid #E4E4E7;border-radius:6px;font-size:14px;font-family:inherit;color:#09090B;outline:none;transition:border-color 200ms}
+.inp:focus{border-color:#3F3F46}
+.inp::placeholder{color:#A1A1AA}
+.hint{font-size:11px;color:#A1A1AA;margin-top:4px}
+.strength{display:flex;gap:4px;margin-top:6px}
+.strength-bar{flex:1;height:3px;background:#E4E4E7;border-radius:2px;transition:background 200ms}
+.strength-bar.w1{background:#DC2626}.strength-bar.w2{background:#F59E0B}.strength-bar.w3{background:#16A34A}
+.strength-label{font-size:10px;color:#A1A1AA;margin-top:4px}
+.btn{width:100%;padding:11px;background:#18181B;color:#FFF;border:none;border-radius:6px;font-size:14px;font-weight:500;font-family:inherit;cursor:pointer;transition:background 200ms}
+.btn:hover{background:#27272A}
+.btn:disabled{background:#E4E4E7;color:#A1A1AA;cursor:not-allowed}
+.link{text-align:center;margin-top:18px;font-size:12px;color:#A1A1AA}
+.link a{color:#3F3F46;text-decoration:none;font-weight:500}
+.back{font-size:12px;color:#52525B;text-decoration:none;margin-bottom:16px;display:inline-flex;align-items:center;gap:4px}
+.back:hover{color:#09090B}
+</style>
+</head>
+<body>
+<div class="card">
+  <a href="/login" class="back">&larr; Back to login</a>
+  <h2>Create Account</h2>
+  <p class="sub">Register as a geological logging engineer</p>
+  <form>
+    <div class="fg"><label for="un">Username *</label><input id="un" class="inp" placeholder="3-20 characters, letters and numbers"><p class="hint">3-20 alphanumeric characters and underscores</p></div>
+    <div class="fg"><label for="rn">Full Name *</label><input id="rn" class="inp" placeholder="Enter your full name"></div>
+    <div class="fg"><label for="em">Email (optional)</label><input id="em" class="inp" type="email" placeholder="name@example.com"></div>
+    <div class="fg"><label for="pw">Password *</label><input id="pw" class="inp" type="password" placeholder="Minimum 8 characters">
+      <div class="strength"><div class="strength-bar w1"></div><div class="strength-bar"></div><div class="strength-bar"></div></div>
+      <div class="strength-label">Medium strength</div>
+    </div>
+    <div class="fg"><label for="cp">Confirm Password *</label><input id="cp" class="inp" type="password" placeholder="Re-enter password"></div>
+    <button type="submit" class="btn" disabled>Create Account</button>
+  </form>
+  <div class="link">Already have an account? <a href="/login">Sign in</a></div>
+</div>
+</body>
+</html>

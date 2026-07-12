@@ -1,0 +1,42 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: geolog-backend
+  profiles:
+    active: dev
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/geolog}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 500MB
+
+app:
+  jwt-secret: ${JWT_SECRET:geolog-dev-jwt-secret-key-change-me-2026}
+  jwt-expiration-ms: 86400000
+  demo-mode: true
+  python-service-url: ${PYTHON_SERVICE_URL:http://localhost:8001}
+  python-service-key: ${INTERNAL_SERVICE_KEY:dev-internal-service-key}
+  upload-dir: ./uploads
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Analytics - GeoLog Q&A</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',-apple-system,'Microsoft YaHei',sans-serif;background:#FAFAFA;color:#09090B;height:100vh;display:flex;flex-direction:column}
+.nav{height:52px;background:#FFF;border-bottom:1px solid #E4E4E7;display:flex;align-items:center;padding:0 24px;gap:32px;flex-shrink:0}
+.nav-brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;text-decoration:none;color:#09090B}
+.nav-brand-icon{width:28px;height:28px;background:#18181B;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#FFF;font-size:14px;font-weight:700}
+.nav-links{display:flex;gap:4px;list-style:none}
+.nav-links a{text-decoration:none;color:#52525B;font-size:13px;font-weight:500;padding:6px 14px;border-radius:6px}
+.nav-links a:hover,.nav-links a.active{color:#09090B;background:#F4F4F5}
+.content{flex:1;overflow-y:auto;padding:28px 32px;max-width:1200px;margin:0 auto;width:100%}
+.header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.header h1{font-size:20px;font-weight:600;letter-spacing:-0.01em}
+.header select{padding:8px 12px;border:1px solid #E4E4E7;border-radius:6px;font-size:13px;font-family:inherit;outline:none}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px}
+.card{background:#FFF;border:1px solid #E4E4E7;border-radius:8px;padding:20px;transition:all 200ms;cursor:default}
+.card:hover{transform:translateY(-2px);box-shadow:0 2px 8px rgba(0,0,0,0.06)}
+.card-label{font-size:11px;font-weight:600;color:#A1A1AA;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px}
+.card-value{font-size:28px;font-weight:700;color:#09090B;letter-spacing:-0.02em}
+.card-change{font-size:12px;color:#16A34A;margin-top:6px;font-weight:500}
+.card-change.down{color:#DC2626}
+.charts{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:28px}
+.chart-box{background:#FFF;border:1px solid #E4E4E7;border-radius:8px;padding:20px}
+.chart-title{font-size:13px;font-weight:600;margin-bottom:16px;color:#09090B}
+.trend-chart{height:220px;display:flex;align-items:flex-end;gap:6px;position:relative;border-bottom:1px solid #E4E4E7;padding:0 8px}
+.trend-bar{flex:1;background:#18181B;border-radius:2px 2px 0 0;transition:all 200ms;min-height:4px;opacity:0.86;position:relative}
+.trend-bar:hover{opacity:1;background:#3F3F46}
+.trend-label{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-size:9px;color:#A1A1AA;white-space:nowrap}
+.chart-y-axis{display:flex;flex-direction:column-reverse;justify-content:space-between;position:absolute;left:8px;top:0;bottom:24px;font-size:10px;color:#A1A1AA}
+.pie{width:180px;height:180px;border-radius:50%;margin:20px auto;background:conic-gradient(#18181B 0% 35%, #3F3F46 35% 63%, #52525B 63% 83%, #A1A1AA 83% 95%, #D4D4D8 95% 100%)}
+.pie-legend{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:16px}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:12px;color:#52525B}
+.legend-dot{width:8px;height:8px;border-radius:2px;flex-shrink:0}
+.legend-dot.d1{background:#18181B}.legend-dot.d2{background:#3F3F46}.legend-dot.d3{background:#52525B}.legend-dot.d4{background:#A1A1AA}.legend-dot.d5{background:#D4D4D8}
+table{width:100%;border-collapse:collapse;font-size:13px;background:#FFF;border:1px solid #E4E4E7;border-radius:8px;overflow:hidden}
+th{text-align:left;padding:10px 14px;font-size:11px;font-weight:600;color:#A1A1AA;text-transform:uppercase;letter-spacing:0.05em;background:#FAFAFA;border-bottom:1px solid #E4E4E7}
+td{padding:10px 14px;border-bottom:1px solid #F4F4F5;color:#52525B}
+tr:hover td{background:#FAFAFA}
+td.rank{font-weight:600;color:#09090B;width:40px}
+td.q-text{color:#09090B;font-weight:500}
+td.count{font-weight:600;color:#3F3F46}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a href="/chat" class="nav-brand"><div class="nav-brand-icon">L</div>GeoLog Q&A</a>
+  <ul class="nav-links"><li><a href="/chat">Q&A</a></li><li><a href="/search">Search</a></li><li><a href="/admin/stats" class="active">Analytics</a></li></ul>
+</nav>
+<div class="content">
+  <div class="header">
+    <h1>Analytics Dashboard</h1>
+    <select><option>Last 30 Days</option><option>Last 7 Days</option><option>Last 90 Days</option></select>
+  </div>
+  <div class="cards">
+    <div class="card"><div class="card-label">Total Questions</div><div class="card-value">1,247</div><div class="card-change">12% vs prior period</div></div>
+    <div class="card"><div class="card-label">Today</div><div class="card-value">23</div><div class="card-change">5% vs prior period</div></div>
+    <div class="card"><div class="card-label">Active Users</div><div class="card-value">18</div><div class="card-change">8% vs prior period</div></div>
+    <div class="card"><div class="card-label">Avg Confidence</div><div class="card-value">0.87</div><div class="card-change">0.03 vs prior period</div></div>
+  </div>
+  <div class="charts">
+    <div class="chart-box">
+      <div class="chart-title">Question Trend</div>
+      <div style="position:relative;height:240px">
+        <div class="trend-chart" style="height:220px">
+          <div class="trend-bar" style="height:45%"><div class="trend-label" style="bottom:-20px">May 1</div></div><div class="trend-bar" style="height:60%"><div class="trend-label" style="bottom:-20px">May 2</div></div><div class="trend-bar" style="height:35%"><div class="trend-label" style="bottom:-20px">May 3</div></div><div class="trend-bar" style="height:80%"><div class="trend-label" style="bottom:-20px">May 4</div></div><div class="trend-bar" style="height:55%"><div class="trend-label" style="bottom:-20px">May 5</div></div><div class="trend-bar" style="height:70%"><div class="trend-label" style="bottom:-20px">May 6</div></div><div class="trend-bar" style="height:90%"><div class="trend-label" style="bottom:-20px">May 7</div></div><div class="trend-bar" style="height:65%"><div class="trend-label" style="bottom:-20px">May 8</div></div><div class="trend-bar" style="height:50%"><div class="trend-label" style="bottom:-20px">May 9</div></div><div class="trend-bar" style="height:75%"><div class="trend-label" style="bottom:-20px">May 10</div></div><div class="trend-bar" style="height:85%"><div class="trend-label" style="bottom:-20px">May 11</div></div><div class="trend-bar" style="height:60%"><div class="trend-label" style="bottom:-20px">May 12</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="chart-box">
+      <div class="chart-title">Intent Distribution</div>
+      <div class="pie"></div>
+      <div class="pie-legend">
+        <div class="legend-item"><div class="legend-dot d1"></div>Spec Retrieval 35%</div>
+        <div class="legend-item"><div class="legend-dot d2"></div>Fault Diagnosis 28%</div>
+        <div class="legend-item"><div class="legend-dot d3"></div>Term Lookup 20%</div>
+        <div class="legend-item"><div class="legend-dot d4"></div>Field Rules 12%</div>
+        <div class="legend-item"><div class="legend-dot d5"></div>Other 5%</div>
+      </div>
+    </div>
+  </div>
+  <div class="chart-box" style="margin-bottom:28px">
+    <div class="chart-title">Top 10 Questions</div>
+    <table>
+      <thead><tr><th>#</th><th>Question</th><th>Count</th><th>Last Asked</th></tr></thead>
+      <tbody>
+        <tr><td class="rank">1</td><td class="q-text">Causes of drilling time anomalies</td><td class="count">47</td><td>2026-05-04</td></tr>
+        <tr><td class="rank">2</td><td class="q-text">How to fill ATSJ09 daily report</td><td class="count">38</td><td>2026-05-04</td></tr>
+        <tr><td class="rank">3</td><td class="q-text">What is gas logging</td><td class="count">35</td><td>2026-05-03</td></tr>
+        <tr><td class="rank">4</td><td class="q-text">BOP pressure test standard procedure</td><td class="count">31</td><td>2026-05-03</td></tr>
+        <tr><td class="rank">5</td><td class="q-text">Normal mud density range</td><td class="count">28</td><td>2026-05-02</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>

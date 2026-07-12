@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Document Management - GeoLog Q&A</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',-apple-system,'Microsoft YaHei',sans-serif;background:#FAFAFA;color:#09090B;height:100vh;display:flex;flex-direction:column}
+.nav{height:52px;background:#FFF;border-bottom:1px solid #E4E4E7;display:flex;align-items:center;padding:0 24px;gap:32px;flex-shrink:0}
+.nav-brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;text-decoration:none;color:#09090B}
+.nav-brand-icon{width:28px;height:28px;background:#18181B;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#FFF;font-size:14px;font-weight:700}
+.nav-links{display:flex;gap:4px;list-style:none}
+.nav-links a{text-decoration:none;color:#52525B;font-size:13px;font-weight:500;padding:6px 14px;border-radius:6px}
+.nav-links a:hover,.nav-links a.active{color:#09090B;background:#F4F4F5}
+.main{flex:1;display:flex;overflow:hidden}
+.sidebar{width:200px;background:#F5F5F5;border-right:1px solid #E4E4E7;padding:20px 16px;overflow-y:auto;flex-shrink:0}
+.tree-item{padding:6px 8px;border-radius:4px;cursor:pointer;font-size:13px;color:#52525B;transition:all 200ms;margin-bottom:2px}
+.tree-item:hover{background:#E4E4E7}
+.tree-item.active{font-weight:500;color:#09090B}
+.tree-child{padding-left:16px}
+.content{flex:1;overflow-y:auto;padding:24px 32px}
+.toolbar{display:flex;gap:10px;align-items:center;margin-bottom:20px;flex-wrap:wrap}
+.btn{font-size:13px;font-weight:500;font-family:inherit;cursor:pointer;border-radius:6px;padding:8px 16px;transition:all 200ms}
+.btn-primary{background:#18181B;color:#FFF;border:none}.btn-primary:hover{background:#27272A}
+.btn-outline{background:#FFF;border:1px solid #E4E4E7;color:#52525B}.btn-outline:hover{border-color:#18181B;color:#09090B}
+.filter-select{padding:8px 12px;border:1px solid #E4E4E7;border-radius:6px;font-size:13px;font-family:inherit;color:#52525B;background:#FFF;outline:none}
+.search-sm{padding:8px 12px;border:1px solid #E4E4E7;border-radius:6px;font-size:13px;font-family:inherit;outline:none;width:200px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;padding:10px 12px;font-size:11px;font-weight:600;color:#A1A1AA;text-transform:uppercase;letter-spacing:0.05em;border-bottom:1px solid #E4E4E7}
+td{padding:10px 12px;border-bottom:1px solid #F4F4F5;color:#52525B}
+tr:hover td{background:#FAFAFA}
+.badge{padding:2px 8px;border-radius:4px;font-size:11px;font-weight:500}
+.badge-done{background:#F0FDF4;color:#166534}
+.badge-processing{background:#FFF7ED;color:#9A3412}
+.badge-pending{background:#F4F4F5;color:#52525B}
+.badge-failed{background:#FEF2F2;color:#991B1B}
+.action-btn{padding:4px 8px;border:none;background:transparent;cursor:pointer;color:#A1A1AA;font-size:16px;border-radius:4px;transition:all 200ms}
+.action-btn:hover{background:#F4F4F5;color:#09090B}
+td.doc-title{color:#09090B;font-weight:500}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a href="/chat" class="nav-brand"><div class="nav-brand-icon">L</div>GeoLog Q&A</a>
+  <ul class="nav-links"><li><a href="/chat">Q&A</a></li><li><a href="/search">Search</a></li><li><a href="/kb/documents" class="active">Documents</a></li><li><a href="/terms">Glossary</a></li></ul>
+</nav>
+<div class="main">
+  <aside class="sidebar">
+    <div class="tree-item active">All Documents (56)</div>
+    <div class="tree-item">Logging Specs (18)</div>
+    <div class="tree-item tree-child">Sinopec Standards (12)</div>
+    <div class="tree-item tree-child">CNPC Standards (6)</div>
+    <div class="tree-item">Terminology (15)</div>
+    <div class="tree-item">Daily Rules (14)</div>
+    <div class="tree-item">Report Writing (9)</div>
+  </aside>
+  <div class="content">
+    <div class="toolbar">
+      <button class="btn btn-primary">Upload Document</button>
+      <select class="filter-select"><option>All Categories</option><option>Logging Specs</option><option>Terminology</option><option>Daily Rules</option><option>Report Writing</option></select>
+      <select class="filter-select"><option>All Status</option><option>Ready</option><option>Processing</option><option>Pending</option><option>Failed</option></select>
+      <input class="search-sm" placeholder="Search documents...">
+    </div>
+    <table>
+      <thead><tr><th>Document Title</th><th>Category</th><th>Type</th><th>Size</th><th>Chunks</th><th>Status</th><th>Uploaded</th><th></th></tr></thead>
+      <tbody>
+        <tr><td class="doc-title">Sinopec Mud Logging Specification</td><td>Logging Specs</td><td>DOC</td><td>1.2 MB</td><td>45</td><td><span class="badge badge-done">Ready</span></td><td>2026-03-15</td><td><button class="action-btn">&ctdot;</button></td></tr>
+        <tr><td class="doc-title">Well Completion Report Writing Standard</td><td>Report Writing</td><td>PDF</td><td>3.4 MB</td><td>89</td><td><span class="badge badge-done">Ready</span></td><td>2026-03-14</td><td><button class="action-btn">&ctdot;</button></td></tr>
+        <tr><td class="doc-title">Logging Data Collection &amp; Organization Standard</td><td>Logging Specs</td><td>PDF</td><td>5.1 MB</td><td>120</td><td><span class="badge badge-processing">Processing</span></td><td>2026-03-13</td><td><button class="action-btn">&ctdot;</button></td></tr>
+        <tr><td class="doc-title">Petroleum Engineering English Textbook</td><td>Terminology</td><td>PDF</td><td>8.2 MB</td><td>--</td><td><span class="badge badge-failed">Failed</span></td><td>2026-03-12</td><td><button class="action-btn">&ctdot;</button></td></tr>
+        <tr><td class="doc-title">ATSJ09 Drilling Time &amp; Gas Logging Template</td><td>Daily Rules</td><td>XLS</td><td>256 KB</td><td>15</td><td><span class="badge badge-done">Ready</span></td><td>2026-03-10</td><td><button class="action-btn">&ctdot;</button></td></tr>
+        <tr><td class="doc-title">ATSJ61 Drilling Geology Daily Report</td><td>Daily Rules</td><td>XLS</td><td>320 KB</td><td>22</td><td><span class="badge badge-done">Ready</span></td><td>2026-03-09</td><td><button class="action-btn">&ctdot;</button></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Detail - GeoLog Q&A</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',-apple-system,'Microsoft YaHei',sans-serif;background:#FAFAFA;color:#09090B;height:100vh;display:flex;flex-direction:column}
+.nav{height:52px;background:#FFF;border-bottom:1px solid #E4E4E7;display:flex;align-items:center;padding:0 24px;gap:32px;flex-shrink:0}
+.nav-brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;text-decoration:none;color:#09090B}
+.nav-brand-icon{width:28px;height:28px;background:#18181B;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#FFF;font-size:14px;font-weight:700}
+.nav-links{display:flex;gap:4px;list-style:none}
+.nav-links a{text-decoration:none;color:#52525B;font-size:13px;font-weight:500;padding:6px 14px;border-radius:6px}
+.nav-links a:hover{color:#09090B;background:#F4F4F5}
+.main{flex:1;display:flex;overflow:hidden}
+.back-bar{padding:16px 24px;border-bottom:1px solid #E4E4E7;background:#FFF}
+.back-bar a{text-decoration:none;color:#52525B;font-size:13px;transition:color 200ms;display:inline-flex;align-items:center;gap:4px}
+.back-bar a:hover{color:#09090B}
+.content{flex:1;overflow-y:auto;display:flex}
+.content-main{flex:1;padding:28px;overflow-y:auto}
+.content-panel{width:300px;background:#FFF;border-left:1px solid #E4E4E7;padding:20px 18px;overflow-y:auto;flex-shrink:0}
+.q-bubble{display:flex;justify-content:flex-end;margin-bottom:20px}
+.q-bubble div{max-width:70%;padding:12px 18px;background:#18181B;color:#FAFAFA;border-radius:10px;font-size:14px;line-height:1.6}
+.a-card{background:#FFF;border:1px solid #E4E4E7;border-radius:10px;padding:24px;font-size:14px;line-height:1.7;margin-bottom:20px}
+.a-card h3{font-size:15px;font-weight:600;margin:16px 0 8px}.a-card h3:first-child{margin-top:0}
+.a-card ul,.a-card ol{margin:8px 0;padding-left:20px}.a-card li{margin-bottom:4px}
+.a-card table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}
+.a-card th{padding:8px 12px;background:#F5F5F5;font-weight:600;font-size:12px;text-align:left;border-bottom:1px solid #E4E4E7}
+.a-card td{padding:8px 12px;border-bottom:1px solid #F4F4F5}
+.a-sources{margin-top:16px;padding-top:12px;border-top:1px solid #F4F4F5}
+.a-sources h4{font-size:11px;font-weight:600;color:#A1A1AA;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px}
+.src-item{display:flex;align-items:center;gap:10px;padding:4px 0;font-size:12px;color:#52525B}
+.src-idx{width:20px;height:20px;border-radius:4px;background:#F4F4F5;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0}
+.src-score{margin-left:auto;font-size:11px;color:#A1A1AA}
+.meta{font-size:12px;color:#A1A1AA;margin-bottom:8px}
+.badge{display:inline-block;padding:3px 10px;background:#F4F4F5;border-radius:4px;font-size:11px;font-weight:500;margin-right:6px;color:#52525B}
+.p-section{margin-bottom:20px}
+.p-section-title{font-size:11px;font-weight:600;color:#A1A1AA;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:10px}
+.kg-node{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.kg-dot{width:8px;height:8px;border-radius:50%;border:2px solid #18181B;flex-shrink:0}
+.kg-label{font-size:12px;color:#52525B;padding:4px 10px;background:#F4F4F5;border-radius:4px}
+.kg-line{width:2px;height:16px;background:#E4E4E7;margin-left:3px;margin-bottom:6px}
+.kg-rel{font-size:10px;color:#A1A1AA;margin-left:14px;margin-bottom:6px}
+.src-bar{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.src-progress{flex:1;height:4px;background:#F4F4F5;border-radius:2px;overflow:hidden}
+.src-fill{height:100%;background:#18181B;border-radius:2px}
+.src-name{font-size:11px;color:#52525B;max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.src-val{font-size:11px;color:#A1A1AA;width:34px;text-align:right}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a href="/chat" class="nav-brand"><div class="nav-brand-icon">L</div>GeoLog Q&A</a>
+  <ul class="nav-links"><li><a href="/chat">Q&A</a></li><li><a href="/history">History</a></li></ul>
+</nav>
+<div class="back-bar"><a href="/history">&larr; Back to History</a></div>
+<div class="main">
+  <div class="content-main">
+    <div class="meta">zhangw &middot; 2026-05-04 14:32 &middot; <span class="badge">Fault Diagnosis</span></div>
+    <div class="q-bubble"><div>In sandstone-mudstone formations, when drilling time suddenly decreases and gas readings increase, how to determine whether it is an oil/gas zone or bit abnormality?</div></div>
+    <div class="a-card">
+      <h3>Analysis</h3>
+      <p><strong>1. Causes of drilling time reduction</strong></p>
+      <p>Sudden decrease in drilling time (ROP spike) is typically caused by: encountering unconsolidated formations or fracture zones; drilling into hydrocarbon-bearing zones (increased pore pressure); bit wear causing abnormal rock-breaking efficiency; transition from hard to soft lithology.</p>
+      <h3>Differential Diagnosis</h3>
+      <table>
+        <thead><tr><th>Indicator</th><th>Oil/Gas Zone</th><th>Bit Abnormality</th></tr></thead>
+        <tbody>
+          <tr><td>Drilling Time</td><td>Sudden decrease, sustained</td><td>Gradually increasing</td></tr>
+          <tr><td>Gas Readings</td><td>Significant increase</td><td>No change</td></tr>
+          <tr><td>Cuttings</td><td>Oil staining visible</td><td>No show</td></tr>
+        </tbody>
+      </table>
+      <h3>Conclusion</h3>
+      <p>When drilling time decreases simultaneously with gas readings increasing, the probability of encountering a hydrocarbon zone is high. It is recommended to stop drilling for circulation observation and collect samples for fluorescence analysis.</p>
+      <div class="a-sources">
+        <h4>References</h4>
+        <div class="src-item"><div class="src-idx">1</div><span>Mud Logging Spec &middot; Ch.5 Drilling Time Analysis</span><span class="src-score">0.92</span></div>
+        <div class="src-item"><div class="src-idx">2</div><span>Completion Report Standard &middot; Hydrocarbon Show</span><span class="src-score">0.87</span></div>
+        <div class="src-item"><div class="src-idx">3</div><span>Daily Rules &middot; ATSJ09 Field Rules</span><span class="src-score">0.81</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="content-panel">
+    <div class="p-section">
+      <div class="p-section-title">Intent</div>
+      <span class="badge" style="font-size:12px">Fault Diagnosis</span>
+      <span style="font-size:12px;color:#A1A1AA;margin-left:6px">Confidence 0.94</span>
+    </div>
+    <div class="p-section">
+      <div class="p-section-title">Sub-questions</div>
+      <div style="font-size:12px;color:#52525B;padding:6px 10px;background:#F4F4F5;border-radius:4px;margin-bottom:4px">1. Drilling time anomaly cause analysis</div>
+      <div style="font-size:12px;color:#52525B;padding:6px 10px;background:#F4F4F5;border-radius:4px;margin-bottom:4px">2. Gas reading elevation judgment</div>
+      <div style="font-size:12px;color:#52525B;padding:6px 10px;background:#F4F4F5;border-radius:4px;margin-bottom:4px">3. Oil/gas zone identification</div>
+      <div style="font-size:12px;color:#52525B;padding:6px 10px;background:#F4F4F5;border-radius:4px">4. Bit abnormality exclusion</div>
+    </div>
+    <div class="p-section">
+      <div class="p-section-title">Knowledge Graph Path</div>
+      <div class="kg-node"><div class="kg-dot"></div><div class="kg-label">Drilling Time Anomaly</div></div>
+      <div class="kg-line"></div><div class="kg-rel">caused by</div>
+      <div class="kg-node"><div class="kg-dot"></div><div class="kg-label">Encounter Pay Zone</div></div>
+      <div class="kg-line"></div><div class="kg-rel">accompanies</div>
+      <div class="kg-node"><div class="kg-dot"></div><div class="kg-label">Gas Reading Increase</div></div>
+      <div class="kg-line"></div><div class="kg-rel">indicates</div>
+      <div class="kg-node"><div class="kg-dot"></div><div class="kg-label">Hydrocarbon Show</div></div>
+    </div>
+    <div class="p-section">
+      <div class="p-section-title">Retrieval Sources Top 5</div>
+      <div class="src-bar"><span class="src-name">Logging Spec Ch.5</span><div class="src-progress"><div class="src-fill" style="width:92%"></div></div><span class="src-val">0.92</span></div>
+      <div class="src-bar"><span class="src-name">Completion Report</span><div class="src-progress"><div class="src-fill" style="width:87%"></div></div><span class="src-val">0.87</span></div>
+      <div class="src-bar"><span class="src-name">Daily Rule ATSJ09</span><div class="src-progress"><div class="src-fill" style="width:81%"></div></div><span class="src-val">0.81</span></div>
+    </div>
+    <div class="p-section" style="border-top:1px solid #F4F4F5;padding-top:14px">
+      <div class="p-section-title">Latency</div>
+      <span style="font-size:12px;color:#52525B">2.34s</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>

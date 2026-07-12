@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>地质录井专业智能问答系统</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-primary: #FAFAFA;
+  --bg-secondary: #F5F5F5;
+  --bg-card: #FFFFFF;
+  --text-primary: #09090B;
+  --text-secondary: #52525B;
+  --text-muted: #A1A1AA;
+  --border: #E4E4E7;
+  --border-light: #F4F4F5;
+  --accent: #18181B;
+  --accent-hover: #27272A;
+  --accent-subtle: #3F3F46;
+  --hover-bg: #F4F4F5;
+  --user-msg-bg: #18181B;
+  --user-msg-text: #FAFAFA;
+  --ai-msg-bg: #FFFFFF;
+  --ai-msg-border: #E4E4E7;
+  --nav-height: 52px;
+  --sidebar-width: 260px;
+  --panel-width: 280px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --transition: 200ms ease;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', -apple-system, 'Microsoft YaHei', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ============ TOP NAV ============ */
+.nav {
+  height: var(--nav-height);
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  gap: 32px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.nav-brand-icon {
+  width: 28px;
+  height: 28px;
+  background: var(--accent);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.nav-links {
+  display: flex;
+  gap: 4px;
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition);
+}
+
+.nav-links a:hover { color: var(--text-primary); background: var(--hover-bg); }
+.nav-links a.active { color: var(--text-primary); background: var(--hover-bg); }
+
+.nav-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.nav-admin-links {
+  display: flex;
+  gap: 2px;
+  list-style: none;
+}
+
+.nav-admin-links a {
+  text-decoration: none;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition);
+}
+
+.nav-admin-links a:hover { color: var(--text-secondary); background: var(--hover-bg); }
+
+.nav-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  transition: background var(--transition);
+}
+
+.nav-user:hover { background: var(--hover-bg); }
+
+.nav-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ============ MAIN LAYOUT ============ */
+.main {
+  display: flex;
+  height: 100vh;
+  padding-top: var(--nav-height);
+}
+
+/* ============ SIDEBAR ============ */
+.sidebar {
+  width: var(--sidebar-width);
+  background: var(--bg-secondary);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.sidebar-header {
+  padding: 16px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.btn-new-chat {
+  width: 100%;
+  padding: 10px 16px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.btn-new-chat:hover { background: var(--accent-hover); }
+
+.sidebar-sessions {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.sidebar-section-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 8px 8px 6px;
+}
+
+.session-item {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background var(--transition);
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.session-item:hover { background: var(--hover-bg); color: var(--text-primary); }
+.session-item.active { background: var(--bg-card); color: var(--text-primary); font-weight: 500; border: 1px solid var(--border); }
+
+/* ============ CHAT AREA ============ */
+.chat-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--bg-primary);
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 10%;
+}
+
+/* Empty state */
+.chat-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+}
+
+.chat-empty-logo {
+  width: 56px;
+  height: 56px;
+  background: var(--accent);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.chat-empty-title {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  letter-spacing: -0.02em;
+}
+
+.chat-empty-subtitle {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 32px;
+  max-width: 360px;
+}
+
+.example-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  max-width: 560px;
+  width: 100%;
+}
+
+.example-card {
+  padding: 16px 18px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition);
+  text-align: left;
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.example-card:hover {
+  border-color: var(--accent-subtle);
+  color: var(--text-primary);
+  transform: translateY(-1px);
+}
+
+.example-card-title {
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+  font-size: 13px;
+}
+
+/* Messages */
+.message-row { margin-bottom: 24px; }
+
+.message-user {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.user-bubble {
+  max-width: 70%;
+  padding: 12px 18px;
+  background: var(--user-msg-bg);
+  color: var(--user-msg-text);
+  border-radius: var(--radius-lg);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.ai-bubble {
+  max-width: 85%;
+  padding: 20px 24px;
+  background: var(--ai-msg-bg);
+  border: 1px solid var(--ai-msg-border);
+  border-radius: var(--radius-lg);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.ai-intent-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: var(--bg-secondary);
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 14px;
+}
+
+.ai-intent-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-subtle); }
+
+.ai-content h3 { font-size: 15px; font-weight: 600; margin: 16px 0 8px; color: var(--text-primary); }
+.ai-content h3:first-child { margin-top: 0; }
+.ai-content p { margin-bottom: 8px; }
+.ai-content ul, .ai-content ol { margin: 8px 0; padding-left: 20px; }
+.ai-content li { margin-bottom: 4px; }
+.ai-content strong { font-weight: 600; color: var(--text-primary); }
+
+.ai-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: 13px;
+}
+
+.ai-content th {
+  text-align: left;
+  padding: 8px 12px;
+  background: var(--bg-secondary);
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border);
+}
+
+.ai-content td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.ai-sources {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-light);
+}
+
+.ai-sources-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+}
+
+.ai-source-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.ai-source-index {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  background: var(--bg-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.ai-source-score {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.ai-feedback {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-light);
+}
+
+.btn-feedback {
+  padding: 5px 12px;
+  border: 1px solid var(--border);
+  background: transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 12px;
+  font-family: inherit;
+  color: var(--text-muted);
+  transition: all var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.btn-feedback:hover { color: var(--text-primary); border-color: var(--text-muted); }
+.btn-feedback.active { color: var(--text-primary); border-color: var(--accent); background: var(--hover-bg); }
+
+/* Input area */
+.chat-input-area {
+  padding: 16px 10% 24px;
+  background: var(--bg-primary);
+}
+
+.chat-input-wrapper {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 8px 12px;
+  transition: border-color var(--transition);
+}
+
+.chat-input-wrapper:focus-within { border-color: var(--accent-subtle); }
+
+.chat-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  resize: none;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 4px 0;
+  min-height: 24px;
+  max-height: 160px;
+  color: var(--text-primary);
+  background: transparent;
+}
+
+.chat-input::placeholder { color: var(--text-muted); }
+
+.btn-send {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: var(--accent);
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background var(--transition);
+}
+
+.btn-send:hover { background: var(--accent-hover); }
+.btn-send:disabled { background: var(--border); cursor: not-allowed; }
+
+.chat-input-hint {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 8px;
+  text-align: center;
+}
+
+/* ============ REASONING PANEL ============ */
+.panel {
+  width: var(--panel-width);
+  background: var(--bg-card);
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  overflow-y: auto;
+}
+
+.panel-header {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.panel-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.btn-panel-toggle {
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: background var(--transition);
+}
+
+.btn-panel-toggle:hover { background: var(--hover-bg); }
+
+.panel-section {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.panel-section-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 10px;
+}
+
+.panel-intent {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.panel-intent-label {
+  padding: 3px 8px;
+  background: var(--bg-secondary);
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.panel-intent-score {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.panel-subquestion {
+  padding: 6px 10px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.panel-kg-node {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.panel-kg-node-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  flex-shrink: 0;
+}
+
+.panel-kg-node-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+  padding: 4px 10px;
+  background: var(--bg-secondary);
+  border-radius: 4px;
+}
+
+.panel-kg-arrow {
+  width: 2px;
+  height: 18px;
+  background: var(--border);
+  margin-left: 3px;
+  margin-bottom: 8px;
+}
+
+.panel-kg-relation {
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-left: 14px;
+  margin-top: -4px;
+  margin-bottom: 8px;
+}
+
+.panel-source-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.panel-source-progress {
+  flex: 1;
+  height: 4px;
+  background: var(--bg-secondary);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.panel-source-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+.panel-source-label {
+  font-size: 11px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.panel-source-score {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+  width: 34px;
+  text-align: right;
+}
+
+/* ============ SCROLLBAR ============ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 1366px) {
+  .panel { width: 240px; }
+  .sidebar { width: 220px; }
+  .chat-messages { padding: 20px 6%; }
+  .chat-input-area { padding: 12px 6% 20px; }
+}
+
+@media (max-width: 1024px) {
+  .panel { display: none; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="/chat" class="nav-brand">
+    <div class="nav-brand-icon">L</div>
+    GeoLog Q&A
+  </a>
+  <ul class="nav-links">
+    <li><a href="/chat" class="active">Intelligent Q&A</a></li>
+    <li><a href="/search">Knowledge Search</a></li>
+  </ul>
+  <ul class="nav-admin-links">
+    <li><a href="/kb/documents">Documents</a></li>
+    <li><a href="/terms">Glossary</a></li>
+    <li><a href="/admin/users">Users</a></li>
+    <li><a href="/admin/stats">Analytics</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-user">
+      <div class="nav-avatar">A</div>
+      Administrator
+    </div>
+  </div>
+</nav>
+
+<div class="main">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <button class="btn-new-chat">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        New Session
+      </button>
+    </div>
+    <div class="sidebar-sessions">
+      <div class="sidebar-section-title">Recent</div>
+      <div class="session-item active">Drilling time anomaly diagnosis</div>
+      <div class="session-item">ATSJ09 daily report rules</div>
+      <div class="session-item">What is gas logging</div>
+      <div class="session-item">BOP pressure test procedure</div>
+      <div class="session-item">Mud density normal range</div>
+      <div class="session-item">Sandstone vs mudstone identification</div>
+      <div class="session-item">Casing program design</div>
+      <div class="session-item">Well completion report format</div>
+    </div>
+  </aside>
+
+  <!-- CHAT AREA -->
+  <section class="chat-area">
+
+    <!-- Messages -->
+    <div class="chat-messages">
+
+      <!-- User Message -->
+      <div class="message-row message-user">
+        <div class="user-bubble">
+          In sandstone-mudstone formations, when drilling time suddenly decreases and gas readings increase, how to determine whether it is an oil/gas zone or bit abnormality?
+        </div>
+      </div>
+
+      <!-- AI Message -->
+      <div class="message-row">
+        <div class="ai-bubble">
+          <div class="ai-intent-badge">
+            <div class="ai-intent-dot"></div>
+            Intent: Fault Diagnosis &nbsp;|&nbsp; Confidence 0.94
+          </div>
+          <div class="ai-content">
+
+            <h3>Analysis</h3>
+            <p><strong>1. Causes of drilling time reduction</strong></p>
+            <p>Sudden decrease in drilling time (ROP spike) is typically caused by:</p>
+            <ul>
+              <li>Encountering unconsolidated formations or fracture zones</li>
+              <li>Drilling into hydrocarbon-bearing zones (increased pore pressure)</li>
+              <li>Bit wear causing abnormal rock-breaking efficiency</li>
+              <li>Transition from hard to soft lithology</li>
+            </ul>
+
+            <p><strong>2. Comprehensive judgment with gas readings</strong></p>
+            <p>Gas logging values provide critical differential evidence. When drilling into a hydrocarbon zone, total hydrocarbon gas and component values rise significantly. Pure bit abnormality typically does not cause gas value changes.</p>
+
+            <h3>Differential Diagnosis Table</h3>
+            <table>
+              <thead><tr><th>Indicator</th><th>Oil/Gas Zone</th><th>Bit Abnormality</th></tr></thead>
+              <tbody>
+                <tr><td>Drilling Time</td><td>Sudden decrease, sustained</td><td>Gradually increasing, fluctuating</td></tr>
+                <tr><td>Gas Readings</td><td>Significant increase</td><td>No change</td></tr>
+                <tr><td>Cuttings</td><td>Oil staining, fluorescence visible</td><td>No hydrocarbon show</td></tr>
+                <tr><td>Mud Properties</td><td>Density may decrease, viscosity increase</td><td>No change</td></tr>
+                <tr><td>Torque / Drag</td><td>May increase slightly</td><td>May fluctuate abnormally</td></tr>
+              </tbody>
+            </table>
+
+            <h3>Conclusion</h3>
+            <p>When drilling time decreases simultaneously with gas readings increasing in a sandstone-mudstone sequence, the probability of encountering a hydrocarbon zone is high. It is recommended to:</p>
+            <ol>
+              <li>Stop drilling for circulation observation and collect mud samples</li>
+              <li>Check cuttings under fluorescence for hydrocarbon shows</li>
+              <li>Continue monitoring changes in total gas and chromatographic components</li>
+              <li>If confirmed, report to the supervising geologist for further evaluation</li>
+            </ol>
+          </div>
+
+          <div class="ai-sources">
+            <div class="ai-sources-title">Reference Sources</div>
+            <div class="ai-source-item">
+              <div class="ai-source-index">1</div>
+              <span>Mud Logging Specification &middot; Chapter 5: Drilling Time Analysis</span>
+              <span class="ai-source-score">0.92</span>
+            </div>
+            <div class="ai-source-item">
+              <div class="ai-source-index">2</div>
+              <span>Well Completion Report Standard &middot; Hydrocarbon Show Criteria</span>
+              <span class="ai-source-score">0.87</span>
+            </div>
+            <div class="ai-source-item">
+              <div class="ai-source-index">3</div>
+              <span>Daily Report Rules &middot; ATSJ09 Drilling Time Field</span>
+              <span class="ai-source-score">0.81</span>
+            </div>
+          </div>
+
+          <div class="ai-feedback">
+            <button class="btn-feedback">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3z"/></svg>
+              Helpful
+            </button>
+            <button class="btn-feedback">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3z"/></svg>
+              Not Helpful
+            </button>
+            <button class="btn-feedback" style="margin-left:auto;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Input -->
+    <div class="chat-input-area">
+      <div class="chat-input-wrapper">
+        <textarea class="chat-input" rows="1" placeholder="Ask a geological logging question..."></textarea>
+        <button class="btn-send">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+      <div class="chat-input-hint">
+        Supported: Terminology lookup &middot; Specification retrieval &middot; Fault diagnosis &middot; Field rules &middot; Answers generated from geological logging knowledge base
+      </div>
+    </div>
+
+  </section>
+
+  <!-- REASONING PANEL -->
+  <aside class="panel">
+    <div class="panel-header">
+      <span class="panel-title">Reasoning Process</span>
+      <button class="btn-panel-toggle">&times;</button>
+    </div>
+
+    <div class="panel-section">
+      <div class="panel-section-title">Intent</div>
+      <div class="panel-intent">
+        <span class="panel-intent-label">Fault Diagnosis</span>
+        <span class="panel-intent-score">Confidence 0.94</span>
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <div class="panel-section-title">Sub-questions</div>
+      <div class="panel-subquestion">1. Drilling time anomaly cause analysis</div>
+      <div class="panel-subquestion">2. Gas reading elevation judgment</div>
+      <div class="panel-subquestion">3. Oil/gas zone identification characteristics</div>
+      <div class="panel-subquestion">4. Bit abnormality exclusion</div>
+    </div>
+
+    <div class="panel-section">
+      <div class="panel-section-title">Knowledge Graph Path</div>
+      <div class="panel-kg-node">
+        <div class="panel-kg-node-dot"></div>
+        <div class="panel-kg-node-label">Drilling Time Anomaly</div>
+      </div>
+      <div class="panel-kg-arrow"></div>
+      <div class="panel-kg-node">
+        <div class="panel-kg-node-dot"></div>
+        <div class="panel-kg-node-label">Encounter Pay Zone</div>
+      </div>
+      <div class="panel-kg-relation">causes</div>
+      <div class="panel-kg-arrow"></div>
+      <div class="panel-kg-node">
+        <div class="panel-kg-node-dot"></div>
+        <div class="panel-kg-node-label">Gas Reading Increase</div>
+      </div>
+      <div class="panel-kg-relation">indicates</div>
+      <div class="panel-kg-arrow"></div>
+      <div class="panel-kg-node">
+        <div class="panel-kg-node-dot"></div>
+        <div class="panel-kg-node-label">Hydrocarbon Show</div>
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <div class="panel-section-title">Retrieval Sources</div>
+      <div class="panel-source-bar">
+        <span class="panel-source-label">Logging Spec Ch.5</span>
+        <div class="panel-source-progress"><div class="panel-source-fill" style="width:92%"></div></div>
+        <span class="panel-source-score">0.92</span>
+      </div>
+      <div class="panel-source-bar">
+        <span class="panel-source-label">Completion Report Standard</span>
+        <div class="panel-source-progress"><div class="panel-source-fill" style="width:87%"></div></div>
+        <span class="panel-source-score">0.87</span>
+      </div>
+      <div class="panel-source-bar">
+        <span class="panel-source-label">Daily Rule ATSJ09</span>
+        <div class="panel-source-progress"><div class="panel-source-fill" style="width:81%"></div></div>
+        <span class="panel-source-score">0.81</span>
+      </div>
+      <div class="panel-source-bar">
+        <span class="panel-source-label">Logging Spec Ch.8</span>
+        <div class="panel-source-progress"><div class="panel-source-fill" style="width:75%"></div></div>
+        <span class="panel-source-score">0.75</span>
+      </div>
+      <div class="panel-source-bar">
+        <span class="panel-source-label">Petroleum Terminology Dictionary</span>
+        <div class="panel-source-progress"><div class="panel-source-fill" style="width:68%"></div></div>
+        <span class="panel-source-score">0.68</span>
+      </div>
+    </div>
+  </aside>
+
+</div>
+
+</body>
+</html>

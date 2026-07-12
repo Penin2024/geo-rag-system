@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Search - GeoLog Q&A</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',-apple-system,'Microsoft YaHei',sans-serif;background:#FAFAFA;color:#09090B;height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+.nav{height:52px;background:#FFF;border-bottom:1px solid #E4E4E7;display:flex;align-items:center;padding:0 24px;gap:32px}
+.nav-brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;text-decoration:none;color:#09090B}
+.nav-brand-icon{width:28px;height:28px;background:#18181B;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#FFF;font-size:14px;font-weight:700}
+.nav-links{display:flex;gap:4px;list-style:none}
+.nav-links a{text-decoration:none;color:#52525B;font-size:13px;font-weight:500;padding:6px 14px;border-radius:6px;transition:all 200ms}
+.nav-links a:hover{color:#09090B;background:#F4F4F5}
+.nav-links a.active{color:#09090B;background:#F4F4F5}
+.main{flex:1;display:flex;overflow:hidden}
+.sidebar{width:200px;background:#F5F5F5;border-right:1px solid #E4E4E7;padding:20px 16px;overflow-y:auto;flex-shrink:0}
+.sidebar-title{font-size:11px;font-weight:600;color:#A1A1AA;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:12px}
+.cat-item{padding:8px 10px;border-radius:6px;cursor:pointer;font-size:13px;color:#52525B;transition:all 200ms;margin-bottom:2px;display:flex;align-items:center;justify-content:space-between}
+.cat-item:hover{background:#E4E4E7;color:#09090B}
+.cat-item.active{background:#FFFFFF;color:#09090B;font-weight:500;border:1px solid #E4E4E7}
+.cat-count{font-size:11px;color:#A1A1AA}
+.content{flex:1;overflow-y:auto;padding:32px 10%}
+.search-bar{display:flex;gap:10px;margin-bottom:24px}
+.search-input{flex:1;padding:12px 16px;border:1px solid #E4E4E7;border-radius:8px;font-size:15px;font-family:inherit;color:#09090B;outline:none;transition:border-color 200ms}
+.search-input:focus{border-color:#3F3F46}
+.search-input::placeholder{color:#A1A1AA}
+.btn-search{padding:12px 24px;background:#18181B;color:#FFF;border:none;border-radius:8px;font-size:14px;font-weight:500;font-family:inherit;cursor:pointer;transition:background 200ms}
+.btn-search:hover{background:#27272A}
+.result-meta{font-size:13px;color:#A1A1AA;margin-bottom:20px}
+.result-card{background:#FFF;border:1px solid #E4E4E7;border-radius:8px;padding:18px 20px;margin-bottom:12px;cursor:pointer;transition:all 200ms}
+.result-card:hover{border-color:#3F3F46;transform:translateY(-1px)}
+.result-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.result-title{font-size:14px;font-weight:600;color:#09090B}
+.result-score{font-size:12px;color:#A1A1AA;font-weight:500}
+.result-snippet{font-size:13px;color:#52525B;line-height:1.7;margin-bottom:8px}
+.result-snippet mark{background:#F4F4F5;color:#09090B;font-weight:500}
+.result-footer{font-size:11px;color:#A1A1AA;display:flex;gap:16px}
+.empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;height:300px;text-align:center}
+.empty-state h3{font-size:16px;font-weight:600;margin-bottom:8px}
+.empty-state p{font-size:13px;color:#A1A1AA;margin-bottom:16px}
+.btn-outline{padding:8px 20px;border:1px solid #E4E4E7;border-radius:6px;background:#FFF;font-size:13px;font-family:inherit;cursor:pointer;color:#52525B;transition:all 200ms}
+.btn-outline:hover{border-color:#18181B;color:#09090B}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a href="/chat" class="nav-brand"><div class="nav-brand-icon">L</div>GeoLog Q&A</a>
+  <ul class="nav-links"><li><a href="/chat">Intelligent Q&A</a></li><li><a href="/search" class="active">Knowledge Search</a></li></ul>
+</nav>
+<div class="main">
+  <aside class="sidebar">
+    <div class="sidebar-title">Categories</div>
+    <div class="cat-item active"><span>All Results</span><span class="cat-count">23</span></div>
+    <div class="cat-item"><span>Logging Specs</span><span class="cat-count">12</span></div>
+    <div class="cat-item"><span>Terminology</span><span class="cat-count">5</span></div>
+    <div class="cat-item"><span>Daily Rules</span><span class="cat-count">4</span></div>
+    <div class="cat-item"><span>Report Writing</span><span class="cat-count">2</span></div>
+  </aside>
+  <div class="content">
+    <div class="search-bar">
+      <input class="search-input" value="drilling time anomaly" placeholder="Search geological logging knowledge...">
+      <button class="btn-search">Search</button>
+    </div>
+    <div class="result-meta">23 results for "drilling time anomaly"</div>
+    <div class="result-card">
+      <div class="result-header"><span class="result-title">Mud Logging Specification &middot; Chapter 5: Drilling Time Logging</span><span class="result-score">0.92</span></div>
+      <div class="result-snippet">Drilling time refers to the <mark>time</mark> consumed per unit footage during <mark>drilling</mark>. <mark>Drilling time anomaly</mark> refers to a sudden increase or decrease in drilling time values, typically caused by lithology changes, formation pressure variations, or bit condition changes...</div>
+      <div class="result-footer"><span>2024-03-15</span><span>Logging Specs</span><span>PDF</span></div>
+    </div>
+    <div class="result-card">
+      <div class="result-header"><span class="result-title">ATSJ09 Drilling Time &amp; Gas Logging Data &middot; Field Rules</span><span class="result-score">0.88</span></div>
+      <div class="result-snippet"><mark>Drilling time</mark> field type: DECIMAL(5,2), unit: min/m. Normal range: deviation &lt;20% compared to offset wells in the same interval. <mark>Anomaly</mark> judgment: single-point deviation &gt;30% or trend change &gt;50%...</div>
+      <div class="result-footer"><span>2024-02-20</span><span>Daily Rules</span><span>XLS</span></div>
+    </div>
+    <div class="result-card">
+      <div class="result-header"><span class="result-title">Well Completion Geological Report Standard &middot; Hydrocarbon Show Description</span><span class="result-score">0.85</span></div>
+      <div class="result-snippet"><mark>Drilling time anomaly</mark> accompanied by hydrocarbon shows should be described in detail in the report, including the depth interval of the <mark>anomaly</mark>, drilling time variation amplitude, corresponding gas logging values, cuttings description...</div>
+      <div class="result-footer"><span>2024-01-10</span><span>Report Writing</span><span>DOC</span></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
